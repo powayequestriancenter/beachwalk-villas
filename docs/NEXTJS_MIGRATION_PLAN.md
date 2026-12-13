@@ -1,0 +1,146 @@
+# Beachwalk Villas — Astro → Next.js Migration Plan
+
+Branch: `nextjs-migration` (cut from `main` @ `d1cf9cd`). `main` stays the live Astro site until the Next.js build reaches parity and is approved.
+
+---
+
+## 1. What the site is today
+
+| Area | Current (Astro) |
+|---|---|
+| Framework | Astro 6, `output: 'static'` (fully pre-rendered) |
+| Styling | Tailwind CSS 4 via `@tailwindcss/vite`; tokens in `src/styles/global.css` `@theme` |
+| Interactivity | 3 Preact islands (`VillaFilter`, `VillaCard.tsx`, `GalleryIsland`) + inline `<script>` blocks in `Nav`, `Hero`, `ContactForm`, `ConsentBanner`, `contact-us` (map click-to-load), `BaseLayout` (scroll-reveal) |
+| Content | Content collection `villas` — 10 Markdown files in `content/villas/`, Zod schema with `image()` fields (`src/content.config.ts`) |
+| Images | `astro:assets` `<Image>` + imported images (`src/assets/images`, 40 MB) and plain `/images/...` (`public/images`, 139 MB, 832 files) |
+| SEO | `astro-seo` (`SEO.astro`), JSON-LD per page/villa, `@astrojs/sitemap` → `/sitemap-index.xml`, `robots.txt` |
+| Analytics | GTM (GA4) + Microsoft Clarity loaded **only after consent** (`ConsentBanner.astro` + `src/lib/consent.ts`); optional Cloudflare beacon via `PUBLIC_CF_BEACON_TOKEN` |
+| Contact | No backend — `src/lib/contact-draft.ts` builds a `mailto:` draft with copy fallback |
+| Hosting | Cloudflare Workers static assets (`wrangler.jsonc` → `./dist`), `public/_redirects` for old WordPress URLs |
+| Tests | `node --test` on `consent.ts` and `contact-draft.ts` |
+
+### Routes (22 pages total)
+`/`, `/villas/`, `/villas/[slug]/` ×10, `/amenities/`, `/attractions/`, `/promotions/`, `/health-and-safety/`, `/reservation-policies/`, `/privacy-policy/`, `/contact-us/`, `/sitemap/` (HTML site map), `404`.
+
+### Issues found while analyzing (fix during migration)
+- **README drift:** says SSR + Cloudflare adapter, MDX in `src/content/`, and Fraunces font. Reality: static output, `.md` in `content/villas/`, Playfair Display.
+- **Dead code:** `ImageGallery.astro` is unused (replaced by `GalleryIsland`). `VillaCard.astro` and `VillaCard.tsx` duplicate each other.
+- **Duplicate images:** `public/images` and `src/assets/images` overlap heavily (179 MB total). Dedupe and resize.
+- **SEO bug:** `SEO.astro` only outputs the page's JSON-LD when `isVillaPage` is set, but no page sets it — villa `Accommodation`/`BreadcrumbList` data is passed in and then dropped; every page emits only the base `LodgingBusiness`. Also the OG image is always the default, ignoring the per-page `image` prop.
+- **Booking links:** every villa's `guestyUrl` is the generic `https://booking.guesty.com/` placeholder.
+
+---
+
+## 2. Target architecture
+
+| Concern | Next.js choice | Why |
+|---|---|---|
+| Framework | Next.js 15+ **App Router**, TypeScript, React 19 | Current standard; server components keep pages as light as Astro's |
+| Rendering | `output: 'export'` (static HTML) | Site has no server needs today; keeps Cloudflare hosting free/simple. Switch to `@opennextjs/cloudflare` later only if an API route (e.g. real form submissions) is needed |
+| URLs | `trailingSlash: true` | Preserves every existing URL (`/villas/ocean-front-villa-6/`) — no SEO loss |
+| Styling | Tailwind 4 via `@tailwindcss/postcss`; move `global.css` as-is | Same tokens, same classes — visual parity for free |
+| Fonts | `next/font/google` (Playfair Display + Inter) | Self-hosted, no layout shift, removes Google Fonts request |
+| Content | `content/villas/*.md` kept; loaded with `gray-matter` + existing Zod schema in `lib/villas.ts`; body rendered with `remark`/`remark-html` | Same files, same validation, no new CMS |
+| Images | `next/image` with `images.unoptimized: true` (static export can't optimize at runtime) **plus** a one-time `sharp` script to pre-generate web-sized versions; or Cloudflare Images loader later | Keeps static export; fixes the 179 MB weight |
+| SEO | Metadata API (`export const metadata` / `generateMetadata`) + `<script type="application/ld+json">` per page | Replaces `astro-seo`; fixes the JSON-LD/OG bugs above |
+| Sitemap/robots | `app/sitemap.ts`, `app/robots.ts` | Built in. Note URL becomes `/sitemap.xml` — update robots + Search Console |
+| Redirects | Keep `public/_redirects` (copied to `out/`) | `next.config` redirects don't work with static export; Cloudflare still honors `_redirects` |
+| Analytics | `ConsentBanner` client component using `next/script` / dynamic injection; `lib/consent.ts` unchanged | Same consent-first behavior; no GTM `<noscript>` |
+| Env | `PUBLIC_CF_BEACON_TOKEN` → `NEXT_PUBLIC_CF_BEACON_TOKEN` | Next.js public-var prefix |
+| Hosting | `wrangler.jsonc` assets dir `./dist` → `./out` | Same Cloudflare project |
+
+### Proposed structure
+```
+app/
+  layout.tsx            # html/body, fonts, Nav, Footer, ConsentBanner, RevealObserver
+  page.tsx              # Home
+  not-found.tsx         # 404
+  villas/page.tsx       # grid + <VillaFilter/>
+  villas/[slug]/page.tsx  # generateStaticParams + generateMetadata
+  amenities/ attractions/ promotions/ health-and-safety/
+  reservation-policies/ privacy-policy/ contact-us/ sitemap/   (page.tsx each)
+  sitemap.ts  robots.ts
+components/
+  Nav.tsx (client: mobile menu)  Footer.tsx  Hero.tsx  SEO/JsonLd.tsx
+  VillaCard.tsx  VillaFilter.tsx (client)  Gallery.tsx (client)
+  ContactForm.tsx (client)  ConsentBanner.tsx (client)  MapEmbed.tsx (client)
+  RevealObserver.tsx (client)  SisterProperties.tsx
+lib/   site.ts  consent.ts  contact-draft.ts  villas.ts
+content/villas/*.md
+public/images/  public/_redirects
+```
+
+---
+
+## 3. Component-by-component mapping
+
+| Astro file | Next.js | Notes |
+|---|---|---|
+| `layouts/BaseLayout.astro` | `app/layout.tsx` | Slots → children; reveal `<script>` → `RevealObserver` client component; CF beacon via `next/script` when env var set |
+| `layouts/SiteLayout.astro`, `VillaLayout.astro` | merged into `app/layout.tsx` | Both are thin wrappers |
+| `components/SEO.astro` | `metadata` exports + `JsonLd.tsx` | Fix per-page JSON-LD + OG image |
+| `components/Nav.astro` | `Nav.tsx` (`'use client'`) | `usePathname()` for active link; mobile toggle as state |
+| `components/Hero.astro` | `Hero.tsx` | Video/image background; its script → `useEffect` |
+| `components/Footer.astro`, `SisterProperties.astro` | server components | `[data-consent-open]` button stays |
+| `components/VillaCard.astro` + `.tsx` | one `VillaCard.tsx` | Remove duplicate |
+| `components/VillaFilter.tsx` | `VillaFilter.tsx` (`'use client'`) | Preact → React (`class`→`className`, `onClick` same). Pass plain villa data, not Astro `CollectionEntry`. **Add `?category=` support** — `_redirects` sends old category URLs there |
+| `components/GalleryIsland.tsx` | `Gallery.tsx` (`'use client'`) | Keep crossfade + reduced-motion from old `ImageGallery` |
+| `components/ImageGallery.astro` | delete | Unused |
+| `components/ContactForm.astro` | `ContactForm.tsx` (`'use client'`) | 140-line script → React state; reuse `lib/contact-draft.ts` untouched |
+| `components/ConsentBanner.astro` | `ConsentBanner.tsx` (`'use client'`) | Consent Mode defaults must run before GTM → inline `<Script strategy="beforeInteractive">` for defaults; loaders injected only after Accept |
+| `pages/contact-us.astro` map script | `MapEmbed.tsx` (`'use client'`) | Click-to-load preserved |
+| `pages/*.astro` (static content) | `app/*/page.tsx` | Mostly JSX copy-paste (`class`→`className`, `set:html`→`dangerouslySetInnerHTML`) |
+| `astro:assets <Image>` | `next/image` | Static imports work the same way (width/height inferred) |
+| `content.config.ts` | `lib/villas.ts` | Same Zod schema; `image()` → string path validated to exist |
+
+---
+
+## 4. Phased plan
+
+**Phase 0 — Setup (½ day)**
+1. On `nextjs-migration`, scaffold Next.js (TS, App Router, Tailwind 4, ESLint) at repo root; remove Astro deps/config.
+2. `next.config.ts`: `output: 'export'`, `trailingSlash: true`, `images.unoptimized: true`.
+3. Move `global.css`, fonts via `next/font`, `lib/*` files, `content/`, `public/`.
+4. Keep `npm test` green (consent + contact-draft tests unchanged).
+
+**Phase 1 — Shell (½ day)**
+5. `app/layout.tsx`, `Nav`, `Footer`, `Hero`, `RevealObserver`, `ConsentBanner`, `not-found`.
+
+**Phase 2 — Content pages (1 day)**
+6. Port the 8 static pages + HTML sitemap page.
+7. Metadata per page; JSON-LD component.
+
+**Phase 3 — Villas (1 day)**
+8. `lib/villas.ts` loader + schema; `/villas/` with `VillaFilter` (+ `?category=`); `/villas/[slug]/` with `generateStaticParams`, Gallery, features list, sidebar, `ContactForm` preselect.
+
+**Phase 4 — Assets & SEO (½–1 day)**
+9. Dedupe `public/images` vs `src/assets/images`; generate ≤2000px WebP/JPEG versions; remove unused files.
+10. `app/sitemap.ts`, `app/robots.ts`; update `robots.txt` sitemap URL.
+
+**Phase 5 — Parity & QA (1 day)**
+11. Build, then crawl both builds and diff: every URL returns 200, same `<title>`/description/canonical, JSON-LD validates (Google Rich Results Test).
+12. Playwright screenshots of every page, desktop + mobile, Astro vs Next side-by-side.
+13. Test consent: nothing from GTM/Clarity loads before Accept; GPC honored; "Cookie Settings" reopens.
+14. Test contact draft on desktop + mobile mail apps; test every `_redirects` rule.
+15. Lighthouse ≥ current scores.
+
+**Phase 6 — Launch**
+16. Cloudflare preview deploy from `nextjs-migration` (assets dir `./out`), owner review.
+17. Merge to `main` via pull request; resubmit sitemap in Google Search Console; update README.
+
+**Estimate:** ~4–5 working days for one developer.
+
+---
+
+## 5. Risks & decisions
+
+- **Is Next.js worth it?** Astro is already the better fit for a 22-page static brochure site (ships less JS). Next.js makes sense if you plan to add app features: live Guesty availability/pricing, a real inquiry form with server-side email, guest login, or a CMS. If none of that is coming, the migration mainly changes the toolset, not the guest experience.
+- **Static export limits:** no image optimization at runtime, no middleware, no API routes. Moving to OpenNext on Cloudflare Workers removes those limits when needed.
+- **More JavaScript:** React hydrates the layout; keep everything server components except the 7 interactive pieces listed above.
+- **Sitemap URL change** (`/sitemap-index.xml` → `/sitemap.xml`): add a `_redirects` rule so old submissions still resolve.
+- **Analytics ordering:** Consent Mode defaults must be set before any Google tag. Verify in Tag Assistant.
+
+## 6. Open items for the owner
+1. Real Guesty booking URLs for each villa (all are the generic placeholder today).
+2. Confirm hosting stays on Cloudflare (recommended) vs. moving to Vercel.
+3. Any planned dynamic features (booking widget, CMS, server-side form)? Decides static export vs OpenNext.
