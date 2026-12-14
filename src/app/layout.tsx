@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import Script from "next/script";
+import ConsentBanner from "@/components/ConsentBanner";
+import Footer from "@/components/Footer";
+import Nav from "@/components/Nav";
+import RevealObserver from "@/components/RevealObserver";
 import { site } from "@/lib/site";
 import "@/styles/global.css";
 
@@ -27,12 +32,26 @@ export const metadata: Metadata = {
   icons: { icon: "/images/logo.png" },
 };
 
+// Cloudflare Web Analytics beacon (cookieless). Optional: set NEXT_PUBLIC_CF_BEACON_TOKEN before building.
+const cfBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body>
-        {/* Phase 1 adds Nav, Footer, ConsentBanner and the scroll-reveal observer here. */}
+        <Nav />
         <main>{children}</main>
+        <Footer />
+        {/* Sets Consent Mode defaults and loads GTM/Clarity only after opt-in. */}
+        <ConsentBanner />
+        <RevealObserver />
+        {cfBeaconToken && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

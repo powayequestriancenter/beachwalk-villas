@@ -111,7 +111,11 @@ public/images/  public/_redirects
 3. Move `global.css`, fonts via `next/font`, `lib/*` files, `content/`, `public/`.
 4. Keep `npm test` green (consent + contact-draft tests unchanged).
 
-**Phase 1 — Shell (½ day)**
+**Phase 1 — Shell (½ day)** ✅ done
+- `Nav` (client: mobile menu, active link, scroll style), `Footer`, `Hero` (+ `HeroParallax` client), `ConsentBanner` (client), `RevealObserver` (client; also re-scans on navigation and DOM changes), `not-found`, CF beacon via `next/script`. Internal links use `next/link`.
+- Browser-tested: banner shows on first visit, no GTM/Clarity before Accept, both load after Accept and on return visits, Reject and GPC load nothing, Cookie Settings reopens expanded with focus, Escape closes, mobile menu opens/closes, reveal and parallax work.
+- Matches existing live-site quirks (not fixed, owner to decide): desktop menu wraps "Other Properties"/"Book Now" onto two lines at 1280–1440px; the horseback-trail photo `beachwalk-featured-images.jpg` is the hero on Contact, Privacy and Booking Policies and the share image for every page.
+
 5. `app/layout.tsx`, `Nav`, `Footer`, `Hero`, `RevealObserver`, `ConsentBanner`, `not-found`.
 
 **Phase 2 — Content pages (1 day)**
