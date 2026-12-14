@@ -24,3 +24,6 @@ npm-debug.log*
 
 # Cloudflare Wrangler local state
 .wrangler/
+
+# generated image variants (npm run build / dev)
+public/_img/

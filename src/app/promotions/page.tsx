@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import { pageMetadata } from "@/lib/seo";
@@ -66,11 +67,12 @@ export default function PromotionsPage() {
             ].map((promo) => (
               <div key={promo.title} className="card overflow-hidden flex flex-col">
                 <div className="aspect-[16/9] overflow-hidden relative">
-                  <img
+                  <Image
                     src={promo.image}
                     alt={promo.title}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
                     className="w-full h-full object-cover"
-                    loading="lazy"
                   />
                   <span className="badge badge-coral absolute top-4 left-4">
                     {promo.badge}

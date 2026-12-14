@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Hero from "@/components/Hero";
 import { pageMetadata } from "@/lib/seo";
 
@@ -94,13 +95,8 @@ export default function AttractionsPage() {
           {
             attractions.map((attraction) => (
               <div key={attraction.name} className="card p-4 flex gap-5 items-center">
-                <div className="w-28 h-28 flex-shrink-0 overflow-hidden rounded-xl">
-                  <img
-                    src={attraction.image}
-                    alt={attraction.name}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
+                <div className="relative w-28 h-28 flex-shrink-0 overflow-hidden rounded-xl">
+                  <Image src={attraction.image} alt={attraction.name} fill sizes="112px" className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-1">
@@ -139,12 +135,13 @@ export default function AttractionsPage() {
                 "/images/diego-slider-17.jpg",
                 "/images/diego-slider-18.jpg",
               ].map((src, i) => (
-                <div key={src} className="aspect-square overflow-hidden rounded-xl">
-                  <img
+                <div key={src} className="relative aspect-square overflow-hidden rounded-xl">
+                  <Image
                     src={src}
                     alt={`Carlsbad photo ${i + 1}`}
+                    fill
+                    sizes="(min-width: 768px) 200px, 33vw"
                     className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
-                    loading="lazy"
                   />
                 </div>
               ))

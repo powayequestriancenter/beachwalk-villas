@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 interface GalleryProps {
@@ -16,12 +17,13 @@ export default function Gallery({ images, title }: GalleryProps) {
     <div className="w-full">
       {/* Main featured image */}
       <div className="aspect-[16/10] overflow-hidden mb-3 rounded-card shadow-[var(--shadow-soft)] relative">
-        <img
+        <Image
           src={images[activeIndex]}
           alt={`${title} view ${activeIndex + 1}`}
+          fill
+          priority
+          sizes="(min-width: 1280px) 760px, (min-width: 1024px) 60vw, 100vw"
           className="w-full h-full object-cover transition-opacity duration-300"
-          loading="eager"
-          fetchPriority="high"
         />
       </div>
 
@@ -37,11 +39,11 @@ export default function Gallery({ images, title }: GalleryProps) {
                 onClick={() => setActiveIndex(i)}
                 aria-label={`View image ${i + 1} of ${images.length}`}
                 aria-pressed={isActive}
-                className={`aspect-square overflow-hidden rounded-lg focus:outline-none focus:ring-2 focus:ring-seafoam transition-all duration-150 ${
+                className={`relative aspect-square overflow-hidden rounded-lg focus:outline-none focus:ring-2 focus:ring-seafoam transition-all duration-150 ${
                   isActive ? "ring-2 ring-seafoam opacity-100" : "opacity-70 hover:opacity-100"
                 }`}
               >
-                <img src={src} alt={`${title} thumbnail ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                <Image src={src} alt={`${title} thumbnail ${i + 1}`} fill sizes="128px" className="w-full h-full object-cover" />
               </button>
             );
           })}

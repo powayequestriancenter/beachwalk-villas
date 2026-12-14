@@ -66,8 +66,8 @@ src/components/
   VillaCard.tsx  VillaFilter.tsx (client)  Gallery.tsx (client)
   ContactForm.tsx (client)  ConsentBanner.tsx (client)  MapEmbed.tsx (client)
   RevealObserver.tsx (client)  SisterProperties.tsx
-src/lib/   site.ts  consent.ts  contact-draft.ts  villas.ts
-src/assets/images/   (imported images; deduped in Phase 4)
+src/lib/   site.ts  consent.ts  contact-draft.ts  villas.ts  seo.ts  image-loader.ts  image-widths.mjs
+scripts/   build-image-variants.mjs  optimize-originals.mjs
 content/villas/*.md
 public/images/  public/_redirects
 ```
@@ -136,7 +136,15 @@ public/images/  public/_redirects
 
 8. `lib/villas.ts` loader + schema; `/villas/` with `VillaFilter` (+ `?category=`); `/villas/[slug]/` with `generateStaticParams`, Gallery, features list, sidebar, `ContactForm` preselect.
 
-**Phase 4 — Assets & SEO (½–1 day)**
+**Phase 4 — Assets & SEO (½–1 day)** ✅ done
+- One image folder: `src/assets/images` removed (it duplicated `public/images`); every photo is now a plain `/images/...` path.
+- `public/images` cleaned from 912 files to the 117 photos the site uses. Removed ~26 MB of leftover WordPress security-plugin data the live site serves publicly today (`IP2LOCATION.DAT`, vulnerability lists, `.htaccess`, `index.php`, theme fonts/CSS, an unused video). The 2.2 MB `Beachwalk-Villas-Beachside.png` is now a ~200 KB JPEG.
+- Originals shrunk once with `npm run images:optimize` (≤2000px, mozjpeg, metadata stripped): 22.2 MB → 15.0 MB.
+- Responsive images: `next/image` with a custom loader (`src/lib/image-loader.ts`) pointing at WebP versions in 9 widths (128–2000px) that `scripts/build-image-variants.mjs` writes to `public/_img/` before every `dev`/`build` (git-ignored, only changed photos are redone; first run ~16s). Every content photo uses it with a `sizes` hint; logos stay plain `<img>`.
+- Measured: desktop home page loads 431 KB of photos vs 570 KB on the Astro site; phone (3× screen) 584 KB vs 570 KB but at sharper resolution; other pages are lighter as well. All 20 pages still match `main` in text, links and height; no broken images or 404s.
+- `app/sitemap.ts` (`/sitemap.xml`, same 20 URLs as the old Astro sitemap) and `app/robots.ts` replace `public/robots.txt`; `/sitemap-index.xml` and `/sitemap-0.xml` 301 to `/sitemap.xml`. **After launch, resubmit `/sitemap.xml` in Google Search Console.**
+- Build output: 1,311 files, 64 MB (within Cloudflare's 20,000-file / 25 MB-per-file limits).
+
 9. Dedupe `public/images` vs `src/assets/images`; generate ≤2000px WebP/JPEG versions; remove unused files.
 10. `app/sitemap.ts`, `app/robots.ts`; update `robots.txt` sitemap URL.
 

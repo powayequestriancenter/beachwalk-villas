@@ -8,14 +8,15 @@ import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getVillas } from "@/lib/villas";
 
-import imgHeroBg from "@/assets/images/1-.jpg-and-use-for-home-page-too-under-villas-feel-right-.-1-1568x1045-1.jpg";
-import imgInterior from "@/assets/images/DSC09431-1024x683.jpg";
-import imgBalcony from "@/assets/images/DSC09464-300x200.jpg";
-import imgStateBeach from "@/assets/images/Beachwalk-Villas-Beachside.png";
-import imgVillage from "@/assets/images/carlsbad-sign-pic.jpg";
-import imgFlower from "@/assets/images/activities-img-04.jpg";
-import imgLego from "@/assets/images/activities-img-02.jpg";
-import imgContactBg from "@/assets/images/DSC09464-2048x1365.jpg";
+// Photos live in public/images (resized variants are generated at build time).
+const imgHeroBg = "/images/1-.jpg-and-use-for-home-page-too-under-villas-feel-right-.-1-1568x1045-1.jpg";
+const imgInterior = "/images/DSC09431-1024x683.jpg";
+const imgBalcony = "/images/DSC09464-300x200.jpg";
+const imgStateBeach = "/images/Beachwalk-Villas-Beachside.jpg";
+const imgVillage = "/images/carlsbad-sign-pic.jpg";
+const imgFlower = "/images/activities-img-04.jpg";
+const imgLego = "/images/activities-img-02.jpg";
+const imgContactBg = "/images/DSC09464-2048x1365.jpg";
 
 export const metadata: Metadata = pageMetadata({
   title: "Oceanfront Vacation Villas in Carlsbad, CA",
@@ -104,14 +105,18 @@ export default function HomePage() {
             <Image
               src={imgInterior}
               alt="Sun-washed Beachwalk Villas interior"
-              width={600}
+              width={1024}
+              height={683}
+              sizes="(min-width: 1024px) 300px, 50vw"
               className="rounded-card w-full aspect-[3/4] object-cover shadow-[var(--shadow-soft)]"
               loading="lazy"
             />
             <Image
               src={imgBalcony}
               alt="Oceanfront balcony view"
-              width={600}
+              width={300}
+              height={200}
+              sizes="(min-width: 1024px) 300px, 50vw"
               className="rounded-card w-full aspect-[3/4] object-cover shadow-[var(--shadow-soft)] mt-8"
               loading="lazy"
             />
@@ -205,7 +210,8 @@ export default function HomePage() {
                 <Image
                   src={a.image}
                   alt={a.name}
-                  width={400}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, 50vw"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -233,7 +239,8 @@ export default function HomePage() {
       <Image
         src={imgContactBg}
         alt=""
-        width={1920}
+        fill
+        sizes="100vw"
         className="absolute inset-0 w-full h-full object-cover"
         loading="lazy"
       />

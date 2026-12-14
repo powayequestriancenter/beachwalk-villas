@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import { pageMetadata } from "@/lib/seo";
@@ -101,12 +102,13 @@ export default function AmenitiesPage() {
               { src: "/images/amenities-box-img1.jpg", alt: "Pool area" },
               { src: "/images/amenities-box-img2-1.jpg", alt: "Villa interior" },
             ].map((img) => (
-              <div key={img.src} className="aspect-[4/3] overflow-hidden rounded-card shadow-[var(--shadow-soft)]">
-                <img
+              <div key={img.src} className="relative aspect-[4/3] overflow-hidden rounded-card shadow-[var(--shadow-soft)]">
+                <Image
                   src={img.src}
                   alt={img.alt}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 50vw"
                   className="w-full h-full object-cover"
-                  loading="lazy"
                 />
               </div>
             ))

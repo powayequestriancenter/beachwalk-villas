@@ -32,3 +32,7 @@
 /category/*                              /villas/                                    301
 /one-bedroom-villas/                     /villas/?category=one-bedroom               301
 /studios/                                /villas/?category=studio                    301
+
+# Old Astro sitemap index
+/sitemap-index.xml /sitemap.xml 301
+/sitemap-0.xml /sitemap.xml 301
