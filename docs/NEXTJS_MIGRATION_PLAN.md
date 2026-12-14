@@ -129,7 +129,11 @@ public/images/  public/_redirects
 6. Port the 8 static pages + HTML sitemap page.
 7. Metadata per page; JSON-LD component.
 
-**Phase 3 — Villas (1 day)**
+**Phase 3 — Villas (1 day)** ✅ done
+- `/villas/` with `VillaFilter` (client) and `/villas/[slug]/` ×10 via `generateStaticParams` (`dynamicParams = false`), `Gallery` (client), features list, sticky sidebar, `ContactForm` with the villa preselected.
+- Fixes vs the live Astro site: old WordPress category links (`/studios/`, `/category/…` → `/villas/?category=…`) now pre-select the filter (the Astro filter ignored `?category=` and showed all 10); filtering no longer leaves cards invisible (on the Astro site 2 of 5 Two Bedroom cards stayed at opacity 0); villa pages now output their `Accommodation` + `BreadcrumbList` JSON-LD and share their own photo as the OG image; filter buttons expose `aria-pressed` and update the URL.
+- Verified against `main` (real fonts loaded): all 20 content and villa pages have identical visible text (except the Phase 2 policy edit), links, titles, descriptions, canonicals and page heights at 1280px; no broken images, console errors or missing pages.
+
 8. `lib/villas.ts` loader + schema; `/villas/` with `VillaFilter` (+ `?category=`); `/villas/[slug]/` with `generateStaticParams`, Gallery, features list, sidebar, `ContactForm` preselect.
 
 **Phase 4 — Assets & SEO (½–1 day)**
