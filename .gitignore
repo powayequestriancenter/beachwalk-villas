@@ -10,6 +10,7 @@ next-env.d.ts
 # environment
 .env
 .env.production
+.env*.local
 
 # OS files
 .DS_Store

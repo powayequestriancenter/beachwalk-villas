@@ -167,7 +167,11 @@ public/images/  public/_redirects
 14. Test contact draft on desktop + mobile mail apps; test every `_redirects` rule.
 15. Lighthouse ≥ current scores.
 
-**Phase 6 — Launch**
+**Phase 6 — Launch** (in progress)
+- Done: README rewritten for the Next.js site; leftover Astro references in code comments and `.env.example` updated; `privacyPolicyUpdated` bumped to December 14, 2026 (re-bump if launch slips more than a few days); Node pinned (`.nvmrc` 22, `engines` ≥20.9); `.env*.local` git-ignored; pull request opened from `nextjs-migration` to `main`.
+- Owner: check the Cloudflare preview of the branch, then merge the pull request. Cloudflare deploys `main` automatically.
+- After launch: open the live site and spot-check; submit `/sitemap.xml` in Google Search Console; run Google's Rich Results Test on a villa page.
+
 16. Cloudflare preview deploy from `nextjs-migration` (assets dir `./out`), owner review.
 17. Merge to `main` via pull request; resubmit sitemap in Google Search Console; update README.
 
