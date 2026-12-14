@@ -4,14 +4,14 @@ unitNumber: 10
 category: Studio
 viewType: Poolside
 status: available
-image: ../../src/assets/images/sdbg/villa-10/01.jpg
+image: /images/sdbg/villa-10/01.jpg
 galleryImages:
-  - ../../src/assets/images/sdbg/villa-10/01.jpg
-  - ../../src/assets/images/sdbg/villa-10/02.jpg
-  - ../../src/assets/images/sdbg/villa-10/03.jpg
-  - ../../src/assets/images/sdbg/villa-10/04.jpg
-  - ../../src/assets/images/sdbg/villa-10/05.jpg
-  - ../../src/assets/images/sdbg/villa-10/06.jpg
+  - /images/sdbg/villa-10/01.jpg
+  - /images/sdbg/villa-10/02.jpg
+  - /images/sdbg/villa-10/03.jpg
+  - /images/sdbg/villa-10/04.jpg
+  - /images/sdbg/villa-10/05.jpg
+  - /images/sdbg/villa-10/06.jpg
 specs:
   bedrooms: 0
   bathrooms: 1

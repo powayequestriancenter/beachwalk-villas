@@ -11,7 +11,6 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
           {/* Brand */}
           <div className="md:col-span-4">
-            {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
             <img src="/images/footer-logo.png" alt="Beachwalk Villas" className="h-12 w-auto mb-5" loading="lazy" />
             <p className="text-sm leading-relaxed text-white/70 max-w-xs mb-5">
               Oceanfront vacation villas in Carlsbad, California — steps from the shore and near Downtown

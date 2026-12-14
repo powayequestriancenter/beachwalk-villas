@@ -42,7 +42,6 @@ export default function Nav() {
       <div className="container-site flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
         <Link href="/" className="flex-shrink-0 flex items-center gap-3" aria-label="Beachwalk Villas — home">
-          {/* eslint-disable-next-line @next/next/no-img-element -- small logo with a CSS colour filter */}
           <img
             src="/images/logo.png"
             alt="Beachwalk Villas"

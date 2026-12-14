@@ -3,8 +3,10 @@ import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import ConsentBanner from "@/components/ConsentBanner";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import Nav from "@/components/Nav";
 import RevealObserver from "@/components/RevealObserver";
+import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_URL, lodgingBusinessLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "@/styles/global.css";
 
@@ -22,13 +24,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://beachwalkvillas.net"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Beachwalk Villas | Luxury Oceanfront Rentals in Carlsbad",
     template: `%s | ${site.name}`,
   },
-  description:
-    "Beachwalk Villas — oceanfront vacation rentals in Carlsbad, CA, steps from the shore and near Downtown Carlsbad.",
+  description: DEFAULT_DESCRIPTION,
+  openGraph: { type: "website", siteName: site.name, images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: "summary_large_image" },
   icons: { icon: "/images/logo.png" },
 };
 
@@ -39,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body>
+        <JsonLd data={lodgingBusinessLd} />
         <Nav />
         <main>{children}</main>
         <Footer />

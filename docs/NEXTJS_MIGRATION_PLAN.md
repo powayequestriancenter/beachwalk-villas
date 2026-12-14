@@ -118,7 +118,14 @@ public/images/  public/_redirects
 
 5. `app/layout.tsx`, `Nav`, `Footer`, `Hero`, `RevealObserver`, `ConsentBanner`, `not-found`.
 
-**Phase 2 — Content pages (1 day)**
+**Phase 2 — Content pages (1 day)** ✅ done
+- Home, Amenities, Attractions, Promotions, Health & Safety, Reservation Policies, Privacy Policy, Contact Us and the HTML Site Map ported. Shared: `VillaCard`, `SisterProperties`, `ContactForm` (client; original script kept verbatim, listeners cleaned up on unmount), `MapEmbed` (client, click-to-load), `JsonLd`.
+- `src/lib/villas.ts` loads `content/villas/*.md` with gray-matter + the same Zod schema (now also fails the build if an image path doesn't exist). Villa photo folders `sdbg/` and `villa-1/` moved from `src/assets/images` to `public/images` (paths in the Markdown updated).
+- `src/lib/seo.ts` `pageMetadata()` replaces astro-seo: same titles, descriptions, canonicals, OG/Twitter tags; OG image is now an absolute URL. Site-wide `LodgingBusiness` JSON-LD in the layout.
+- Privacy policy text corrected: fonts are self-hosted now, so the "loads its typefaces from Google Fonts" statement and "Fonts" under Google were removed. **Bump `privacyPolicyUpdated` in `site.ts` at launch.**
+- Verified against a build of `main`: identical visible text (except the policy edit), links, titles, descriptions, canonicals, JSON-LD types and page heights at 1280px; no broken images; contact form and map behave the same.
+- Noted for Phase 4: the home page "Oceanfront balcony view" photo (`DSC09464-300x200.jpg`) is a 300px-wide bathroom photo stretched to fill its frame.
+
 6. Port the 8 static pages + HTML sitemap page.
 7. Metadata per page; JSON-LD component.
 

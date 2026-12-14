@@ -4,18 +4,18 @@ unitNumber: 8
 category: Two Bedroom
 viewType: Ocean Front
 status: available
-image: ../../src/assets/images/sdbg/villa-8/01.jpg
+image: /images/sdbg/villa-8/01.jpg
 galleryImages:
-  - ../../src/assets/images/sdbg/villa-8/01.jpg
-  - ../../src/assets/images/sdbg/villa-8/02.jpg
-  - ../../src/assets/images/sdbg/villa-8/03.jpg
-  - ../../src/assets/images/sdbg/villa-8/04.jpg
-  - ../../src/assets/images/sdbg/villa-8/05.jpg
-  - ../../src/assets/images/sdbg/villa-8/06.jpg
-  - ../../src/assets/images/sdbg/villa-8/07.jpg
-  - ../../src/assets/images/sdbg/villa-8/08.jpg
-  - ../../src/assets/images/sdbg/villa-8/09.jpg
-  - ../../src/assets/images/sdbg/villa-8/10.jpg
+  - /images/sdbg/villa-8/01.jpg
+  - /images/sdbg/villa-8/02.jpg
+  - /images/sdbg/villa-8/03.jpg
+  - /images/sdbg/villa-8/04.jpg
+  - /images/sdbg/villa-8/05.jpg
+  - /images/sdbg/villa-8/06.jpg
+  - /images/sdbg/villa-8/07.jpg
+  - /images/sdbg/villa-8/08.jpg
+  - /images/sdbg/villa-8/09.jpg
+  - /images/sdbg/villa-8/10.jpg
 specs:
   bedrooms: 2
   bathrooms: 2
