@@ -65,7 +65,7 @@ export default function Footer() {
             <address className="not-italic text-sm space-y-2.5 text-white/70">
               <p>{site.location}</p>
               <p>
-                <a href={site.emailHref} className="hover:text-white transition-colors">
+                <a href={site.emailHref} className="hover:text-white transition-colors [overflow-wrap:anywhere]">
                   {site.email}
                 </a>
               </p>

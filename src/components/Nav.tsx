@@ -39,23 +39,21 @@ export default function Nav() {
       id="main-nav"
       className="w-full bg-sand/95 text-navy sticky top-0 z-50 border-b border-brand-border transition-all duration-300"
     >
-      <div className="container-site flex items-center justify-between h-16 md:h-20">
+      <div className="container-site flex items-center justify-between gap-6 h-16 md:h-20">
         {/* Logo */}
         <Link href="/" className="flex-shrink-0 flex items-center gap-3" aria-label="Beachwalk Villas — home">
           <img
-            src="/images/logo.png"
+            src="/images/logo-navy.png"
             alt="Beachwalk Villas"
-            className="h-9 md:h-11 w-auto"
-            style={{
-              filter:
-                "brightness(0) saturate(100%) invert(16%) sepia(37%) saturate(3941%) hue-rotate(176deg) brightness(93%) contrast(95%)",
-            }}
+            width={467}
+            height={72}
+            className="h-9 md:h-11 xl:h-10 w-auto"
             loading="eager"
           />
         </Link>
 
         {/* Desktop nav links */}
-        <ul className="hidden lg:flex items-center gap-7 xl:gap-9">
+        <ul className="hidden xl:flex items-center gap-5">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
@@ -72,7 +70,7 @@ export default function Nav() {
           <li>
             <Link
               href="/#other-properties"
-              className="text-sm font-medium tracking-wide text-navy/80 hover:text-seafoam transition-colors"
+              className="text-sm font-medium tracking-wide whitespace-nowrap text-navy/80 hover:text-seafoam transition-colors"
             >
               Other Properties
             </Link>
@@ -80,14 +78,14 @@ export default function Nav() {
         </ul>
 
         {/* Right: phone + Book Now */}
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="hidden xl:flex items-center gap-4 pl-5 border-l border-brand-border">
           <a
             href={site.phoneHref}
             className="text-sm font-semibold text-navy hover:text-seafoam transition-colors whitespace-nowrap"
           >
             {site.phone}
           </a>
-          <Link href="/contact-us/" className="btn btn-coral !py-2.5 !px-6 text-sm">
+          <Link href="/contact-us/" className="btn btn-coral !py-2.5 !px-5 text-sm whitespace-nowrap">
             Book Now
           </Link>
         </div>
@@ -95,7 +93,7 @@ export default function Nav() {
         {/* Mobile hamburger */}
         <button
           type="button"
-          className="lg:hidden flex flex-col gap-1.5 p-2"
+          className="xl:hidden flex flex-col gap-1.5 p-2"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -108,7 +106,7 @@ export default function Nav() {
       </div>
 
       {/* Mobile menu */}
-      <div id="mobile-menu" className={`${open ? "" : "hidden "}lg:hidden bg-sand border-t border-brand-border`}>
+      <div id="mobile-menu" className={`${open ? "" : "hidden "}xl:hidden bg-sand border-t border-brand-border`}>
         {/* Close the menu when any link inside it is followed. */}
         <ul
           className="container-site py-4 flex flex-col gap-1"
