@@ -4,6 +4,8 @@
   "name": "beachwalk-villas",
   "compatibility_date": "2026-06-16",
   "assets": {
-    "directory": "./out"
+    "directory": "./out",
+    // Serve out/404.html (with a 404 status) for unknown URLs instead of a blank page.
+    "not_found_handling": "404-page"
   }
 }

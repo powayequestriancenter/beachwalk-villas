@@ -91,11 +91,11 @@ export const sisterProperties = [
     name: "Monte Vista",
     blurb:
       "An ocean-view townhome in La Jolla — room for the whole family, with a pool and hot tub.",
-    url: "https://redwoodhollow-lajolla.com/astra-portfolio/monte-vista-ocean-view-townhome/",
+    url: "https://redwoodhollow-lajolla.com/accommodations/monte-vista/",
   },
   {
     name: "La Jolla Scenic",
     blurb: "A mid-century modern home tucked into the hills above La Jolla.",
-    url: "https://redwoodhollow-lajolla.com/la-jolla-scenic-mid-century-modern-home/",
+    url: "https://redwoodhollow-lajolla.com/accommodations/la-jolla-scenic/",
   },
 ];

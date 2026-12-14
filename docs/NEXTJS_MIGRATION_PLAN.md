@@ -148,7 +148,19 @@ public/images/  public/_redirects
 9. Dedupe `public/images` vs `src/assets/images`; generate ≤2000px WebP/JPEG versions; remove unused files.
 10. `app/sitemap.ts`, `app/robots.ts`; update `robots.txt` sitemap URL.
 
-**Phase 5 — Parity & QA (1 day)**
+**Phase 5 — Parity & QA (1 day)** ✅ done
+- Tested both builds the way Cloudflare serves them (`wrangler dev`, real `_redirects`), with real Google Fonts on the old site so timings are fair.
+- **Crawl:** all 20 pages return 200; no broken links, images or files. Every `_redirects` rule gives the same result on old and new (plus the new sitemap redirects).
+- **Parity:** at 1280px and 390px all 20 pages have identical text, links, titles, descriptions, canonicals and page heights; pixel diffs are photo-compression noise only. Expected differences: the privacy-policy fonts paragraph (Phase 2) and the two fixed La Jolla links (below).
+- **Consent, menu, reveal, filter, contact draft (desktop + phone layout):** unchanged behaviour, all passing. Sending the draft from real phone mail apps still needs a human check before launch.
+- **JSON-LD:** 22 `LodgingBusiness`, 10 `Accommodation`, 10 `BreadcrumbList` blocks parse; required fields present; breadcrumb URLs and images exist. Run Google's Rich Results Test on the live URLs after launch.
+- **Lighthouse (old → new), phone:** Home 97 → 99, Villas 87 → 99, Villa #6 79 → 99, Contact 77 → 98 performance; largest-image load time 2.4–6.3s → 1.8–2.3s. Desktop 98–100 → 100. Accessibility, Best Practices, SEO equal or better (94–97 / 100 / 100).
+- Fixed during QA (all also broken on the live site today):
+  - Unknown URLs showed a **blank white page**: `wrangler.jsonc` now sets `not_found_handling: "404-page"`, so the designed "Page not found" page shows (still a 404 status).
+  - Old WordPress links without the trailing slash (`/studios`, `/home`, `/ocean-view-villa-5`, …) were 404s; `_redirects` now lists both forms (45 rules, exact paths before catch-alls).
+  - Two "Other Properties" links (Monte Vista, La Jolla Scenic) pointed at removed pages on the La Jolla site; updated to its current `/accommodations/monte-vista/` and `/accommodations/la-jolla-scenic/`.
+- Left for the owner (design choices, same as live): some footer links and small coloured labels fall short of WCAG contrast; one heading level skip on the home page. The old `/images/IP2LOCATION.DAT` and other WordPress files stay public on the live site until launch.
+
 11. Build, then crawl both builds and diff: every URL returns 200, same `<title>`/description/canonical, JSON-LD validates (Google Rich Results Test).
 12. Playwright screenshots of every page, desktop + mobile, Astro vs Next side-by-side.
 13. Test consent: nothing from GTM/Clarity loads before Accept; GPC honored; "Cookie Settings" reopens.
