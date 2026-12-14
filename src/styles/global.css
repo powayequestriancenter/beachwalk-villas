@@ -23,8 +23,8 @@
   --color-brand-border: #e7dfd2;
 
   /* Typography */
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
 
   /* Fluid type scale */
   --text-hero: clamp(2.5rem, 6vw, 4.5rem);

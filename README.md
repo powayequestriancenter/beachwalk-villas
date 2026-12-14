@@ -1,5 +1,7 @@
 # Beachwalk Villas — Astro + Tailwind + Cloudflare
 
+> **`nextjs-migration` branch:** this branch is being rebuilt in Next.js (static export to `./out`). See `docs/NEXTJS_MIGRATION_PLAN.md` for status. Commands: `npm run dev`, `npm run build`, `npm test`, `npm run lint`, `npm run typecheck`. The rest of this README still describes the Astro site on `main` and will be rewritten in Phase 6.
+
 Modern rebuild of beachwalkvillas.net using Astro, Tailwind CSS, and Cloudflare Pages.
 
 ## Stack

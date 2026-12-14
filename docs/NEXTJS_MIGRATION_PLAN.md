@@ -50,8 +50,9 @@ Branch: `nextjs-migration` (cut from `main` @ `d1cf9cd`). `main` stays the live 
 | Hosting | `wrangler.jsonc` assets dir `./dist` → `./out` | Same Cloudflare project |
 
 ### Proposed structure
+Everything lives under `src/` (Next.js supports `src/app`), which kept `src/lib`, `src/styles` and `src/assets` in place.
 ```
-app/
+src/app/
   layout.tsx            # html/body, fonts, Nav, Footer, ConsentBanner, RevealObserver
   page.tsx              # Home
   not-found.tsx         # 404
@@ -60,12 +61,13 @@ app/
   amenities/ attractions/ promotions/ health-and-safety/
   reservation-policies/ privacy-policy/ contact-us/ sitemap/   (page.tsx each)
   sitemap.ts  robots.ts
-components/
+src/components/
   Nav.tsx (client: mobile menu)  Footer.tsx  Hero.tsx  SEO/JsonLd.tsx
   VillaCard.tsx  VillaFilter.tsx (client)  Gallery.tsx (client)
   ContactForm.tsx (client)  ConsentBanner.tsx (client)  MapEmbed.tsx (client)
   RevealObserver.tsx (client)  SisterProperties.tsx
-lib/   site.ts  consent.ts  contact-draft.ts  villas.ts
+src/lib/   site.ts  consent.ts  contact-draft.ts  villas.ts
+src/assets/images/   (imported images; deduped in Phase 4)
 content/villas/*.md
 public/images/  public/_redirects
 ```
@@ -97,7 +99,13 @@ public/images/  public/_redirects
 
 ## 4. Phased plan
 
-**Phase 0 — Setup (½ day)**
+**Phase 0 — Setup (½ day)** ✅ done
+- Next.js 16.5 + React 19.3, Tailwind 4 via PostCSS, ESLint 9 flat config, `tsc` typecheck script.
+- Astro pages/layouts/components, `astro.config.mjs`, `content.config.ts` removed (port them from `main` in Phases 1–3: `git show main:src/components/Nav.astro`).
+- `src/data/site.ts` → `src/lib/site.ts`. Fonts self-hosted via `next/font`. Placeholder home page only.
+- Dropped unused deps: `@tailwindcss/forms`, `@tailwindcss/typography` (never loaded by `global.css`) and the reference-only `tailwind.config.mjs`.
+- `npm test` 20/20, `npm run build` → `out/` (includes `_redirects`, `robots.txt`, images), lint + typecheck clean.
+
 1. On `nextjs-migration`, scaffold Next.js (TS, App Router, Tailwind 4, ESLint) at repo root; remove Astro deps/config.
 2. `next.config.ts`: `output: 'export'`, `trailingSlash: true`, `images.unoptimized: true`.
 3. Move `global.css`, fonts via `next/font`, `lib/*` files, `content/`, `public/`.
