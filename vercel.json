@@ -1,0 +1,249 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/home/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sample-page/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sample-page",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-view-villa-5/",
+      "destination": "/villas/ocean-view-villa-5/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-view-villa-5",
+      "destination": "/villas/ocean-view-villa-5/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-front-villa-8/",
+      "destination": "/villas/ocean-front-villa-8/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-front-villa-8",
+      "destination": "/villas/ocean-front-villa-8/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-front-villa-6/",
+      "destination": "/villas/ocean-front-villa-6/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-front-villa-6",
+      "destination": "/villas/ocean-front-villa-6/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-view-villa-4/",
+      "destination": "/villas/ocean-view-villa-4/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-view-villa-4",
+      "destination": "/villas/ocean-view-villa-4/",
+      "statusCode": 301
+    },
+    {
+      "source": "/avenue-view-villa-2/",
+      "destination": "/villas/avenue-view-villa-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/avenue-view-villa-2",
+      "destination": "/villas/avenue-view-villa-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/avenue-view-villa-1/",
+      "destination": "/villas/avenue-view-villa-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/avenue-view-villa-1",
+      "destination": "/villas/avenue-view-villa-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-front-villa-7/",
+      "destination": "/villas/ocean-front-villa-7/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ocean-front-villa-7",
+      "destination": "/villas/ocean-front-villa-7/",
+      "statusCode": 301
+    },
+    {
+      "source": "/garden-view-villa-3/",
+      "destination": "/villas/garden-view-villa-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/garden-view-villa-3",
+      "destination": "/villas/garden-view-villa-3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/poolside-studio-9/",
+      "destination": "/villas/poolside-studio-9/",
+      "statusCode": 301
+    },
+    {
+      "source": "/poolside-studio-9",
+      "destination": "/villas/poolside-studio-9/",
+      "statusCode": 301
+    },
+    {
+      "source": "/poolside-studio-10/",
+      "destination": "/villas/poolside-studio-10/",
+      "statusCode": 301
+    },
+    {
+      "source": "/poolside-studio-10",
+      "destination": "/villas/poolside-studio-10/",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-580/",
+      "destination": "/reservation-policies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-580",
+      "destination": "/reservation-policies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/studios/",
+      "destination": "/villas/?category=studio",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/studios",
+      "destination": "/villas/?category=studio",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/one-bedroom-villas/",
+      "destination": "/villas/?category=one-bedroom",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/one-bedroom-villas",
+      "destination": "/villas/?category=one-bedroom",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/two-bedroom-villas/",
+      "destination": "/villas/?category=two-bedroom",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/two-bedroom-villas",
+      "destination": "/villas/?category=two-bedroom",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/three-bedroom-penthouse-villa/",
+      "destination": "/villas/?category=three-bedroom-penthouse",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/three-bedroom-penthouse-villa",
+      "destination": "/villas/?category=three-bedroom-penthouse",
+      "statusCode": 301
+    },
+    {
+      "source": "/one-bedroom-villas/",
+      "destination": "/villas/?category=one-bedroom",
+      "statusCode": 301
+    },
+    {
+      "source": "/one-bedroom-villas",
+      "destination": "/villas/?category=one-bedroom",
+      "statusCode": 301
+    },
+    {
+      "source": "/studios/",
+      "destination": "/villas/?category=studio",
+      "statusCode": 301
+    },
+    {
+      "source": "/studios",
+      "destination": "/villas/?category=studio",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap-index.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap-0.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-admin",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category",
+      "destination": "/villas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/villas/",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}
