@@ -16,7 +16,7 @@ const imgStateBeach = "/images/Beachwalk-Villas-Beachside.jpg";
 const imgVillage = "/images/carlsbad-sign-pic.jpg";
 const imgFlower = "/images/activities-img-04.jpg";
 const imgLego = "/images/activities-img-02.jpg";
-const imgContactBg = "/images/DSC09464-2048x1365.jpg";
+const imgContactBg = "/images/sdbg/villa-6/03.jpg";
 
 export const metadata: Metadata = pageMetadata({
   title: "Oceanfront Vacation Villas in Carlsbad, CA",
@@ -247,7 +247,7 @@ export default function HomePage() {
       <div className="absolute inset-0 bg-navy/72"></div>
       <div className="relative container-site py-20 md:py-28 text-center text-white">
         <span className="eyebrow !text-terracotta">Ready when you are</span>
-        <h2 className="font-serif text-h1 mb-4 mt-2">Reserve your beachfront escape</h2>
+        <h2 className="font-serif text-h1 text-white mb-4 mt-2">Reserve your beachfront escape</h2>
         <p className="text-white/85 text-lg max-w-xl mx-auto mb-8">
           Check availability, ask a question, or book your stay. We'd love to help
           you plan the perfect Carlsbad getaway.
