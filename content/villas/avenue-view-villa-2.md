@@ -4,16 +4,16 @@ unitNumber: 2
 category: Two Bedroom
 viewType: Avenue View
 status: available
-image: ../../src/assets/images/sdbg/villa-2/01.jpg
+image: /images/sdbg/villa-2/01.jpg
 galleryImages:
-  - ../../src/assets/images/sdbg/villa-2/01.jpg
-  - ../../src/assets/images/sdbg/villa-2/02.jpg
-  - ../../src/assets/images/sdbg/villa-2/03.jpg
-  - ../../src/assets/images/sdbg/villa-2/04.jpg
-  - ../../src/assets/images/sdbg/villa-2/05.jpg
-  - ../../src/assets/images/sdbg/villa-2/06.jpg
-  - ../../src/assets/images/sdbg/villa-2/07.jpg
-  - ../../src/assets/images/sdbg/villa-2/08.jpg
+  - /images/sdbg/villa-2/01.jpg
+  - /images/sdbg/villa-2/02.jpg
+  - /images/sdbg/villa-2/03.jpg
+  - /images/sdbg/villa-2/04.jpg
+  - /images/sdbg/villa-2/05.jpg
+  - /images/sdbg/villa-2/06.jpg
+  - /images/sdbg/villa-2/07.jpg
+  - /images/sdbg/villa-2/08.jpg
 specs:
   bedrooms: 2
   bathrooms: 2

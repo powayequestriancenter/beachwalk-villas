@@ -23,8 +23,8 @@
   --color-brand-border: #e7dfd2;
 
   /* Typography */
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
 
   /* Fluid type scale */
   --text-hero: clamp(2.5rem, 6vw, 4.5rem);
@@ -257,10 +257,6 @@
     color: #fff;
   }
 
-  /* Filter to convert white logo to match --color-navy (#0a3d52) */
-  .logo-navy {
-    filter: brightness(0) saturate(100%) invert(16%) sepia(37%) saturate(3941%) hue-rotate(176deg) brightness(93%) contrast(95%);
-  }
 
   /* Image scrim for text-over-photo */
   .scrim {
@@ -402,4 +398,29 @@
   .gallery-main.fading-out {
     opacity: 0;
   }
+}
+
+/* ============================================================
+   Privacy policy page (moved from privacy-policy.astro)
+   ============================================================ */
+.policy a:not(.btn),
+.policy-list a {
+  color: var(--color-seafoam);
+  text-decoration: underline;
+}
+.policy ul,
+.policy-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+.policy li,
+.policy-list li {
+  margin-bottom: 0.4rem;
+}
+.policy strong {
+  color: var(--color-navy);
+}
+.policy code {
+  font-size: 0.85em;
 }

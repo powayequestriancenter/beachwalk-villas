@@ -4,14 +4,14 @@ unitNumber: 6
 category: Two Bedroom
 viewType: Ocean Front
 status: available
-image: ../../src/assets/images/sdbg/villa-6/01.jpg
+image: /images/sdbg/villa-6/01.jpg
 galleryImages:
-  - ../../src/assets/images/sdbg/villa-6/01.jpg
-  - ../../src/assets/images/sdbg/villa-6/02.jpg
-  - ../../src/assets/images/sdbg/villa-6/03.jpg
-  - ../../src/assets/images/sdbg/villa-6/04.jpg
-  - ../../src/assets/images/sdbg/villa-6/05.jpg
-  - ../../src/assets/images/sdbg/villa-6/06.jpg
+  - /images/sdbg/villa-6/01.jpg
+  - /images/sdbg/villa-6/02.jpg
+  - /images/sdbg/villa-6/03.jpg
+  - /images/sdbg/villa-6/04.jpg
+  - /images/sdbg/villa-6/05.jpg
+  - /images/sdbg/villa-6/06.jpg
 specs:
   bedrooms: 2
   bathrooms: 2

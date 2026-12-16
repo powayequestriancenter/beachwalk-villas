@@ -4,15 +4,15 @@ unitNumber: 9
 category: Studio
 viewType: Poolside
 status: available
-image: ../../src/assets/images/sdbg/villa-9/01.jpg
+image: /images/sdbg/villa-9/01.jpg
 galleryImages:
-  - ../../src/assets/images/sdbg/villa-9/01.jpg
-  - ../../src/assets/images/sdbg/villa-9/02.jpg
-  - ../../src/assets/images/sdbg/villa-9/03.jpg
-  - ../../src/assets/images/sdbg/villa-9/04.jpg
-  - ../../src/assets/images/sdbg/villa-9/05.jpg
-  - ../../src/assets/images/sdbg/villa-9/06.jpg
-  - ../../src/assets/images/sdbg/villa-9/07.jpg
+  - /images/sdbg/villa-9/01.jpg
+  - /images/sdbg/villa-9/02.jpg
+  - /images/sdbg/villa-9/03.jpg
+  - /images/sdbg/villa-9/04.jpg
+  - /images/sdbg/villa-9/05.jpg
+  - /images/sdbg/villa-9/06.jpg
+  - /images/sdbg/villa-9/07.jpg
 specs:
   bedrooms: 0
   bathrooms: 1

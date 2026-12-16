@@ -4,13 +4,13 @@ unitNumber: 3
 category: One Bedroom
 viewType: Garden View
 status: available
-image: ../../src/assets/images/sdbg/villa-3/01.jpg
+image: /images/sdbg/villa-3/01.jpg
 galleryImages:
-  - ../../src/assets/images/sdbg/villa-3/01.jpg
-  - ../../src/assets/images/sdbg/villa-3/02.jpg
-  - ../../src/assets/images/sdbg/villa-3/03.jpg
-  - ../../src/assets/images/sdbg/villa-3/04.jpg
-  - ../../src/assets/images/sdbg/villa-3/05.jpg
+  - /images/sdbg/villa-3/01.jpg
+  - /images/sdbg/villa-3/02.jpg
+  - /images/sdbg/villa-3/03.jpg
+  - /images/sdbg/villa-3/04.jpg
+  - /images/sdbg/villa-3/05.jpg
 specs:
   bedrooms: 1
   bathrooms: 1

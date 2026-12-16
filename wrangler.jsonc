@@ -1,9 +1,11 @@
 {
-  // Cloudflare Workers static-assets config for the Astro build output.
-  // `npm run build` emits to ./dist, which is served directly as static assets.
+  // Cloudflare Workers static-assets config for the Next.js static export.
+  // `npm run build` (Next.js static export) emits to ./out, which is served directly as static assets.
   "name": "beachwalk-villas",
   "compatibility_date": "2026-06-16",
   "assets": {
-    "directory": "./dist"
+    "directory": "./out",
+    // Serve out/404.html (with a 404 status) for unknown URLs instead of a blank page.
+    "not_found_handling": "404-page"
   }
 }

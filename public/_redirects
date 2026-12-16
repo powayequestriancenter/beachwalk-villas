@@ -1,34 +1,64 @@
-# Cloudflare Pages _redirects
-# Maps old WordPress URLs to new Astro URLs
+# Cloudflare _redirects (served by Workers static assets)
+# Maps old WordPress URLs to the current site's URLs.
+# Exact paths are listed first (faster); each old page is listed with and without
+# the trailing slash, because links to the old site appear both ways.
 
 # WordPress default page slugs
-/home/                          /                               301
-/sample-page/                   /                               301
+/home/                                   /                                           301
+/home                                    /                                           301
+/sample-page/                            /                                           301
+/sample-page                             /                                           301
 
 # Villa posts - WordPress used /villa-name/ at root, now under /villas/
-/ocean-view-villa-5/            /villas/ocean-view-villa-5/     301
-/ocean-front-villa-8/           /villas/ocean-front-villa-8/    301
-/ocean-front-villa-6/           /villas/ocean-front-villa-6/    301
-/ocean-view-villa-4/            /villas/ocean-view-villa-4/     301
-/avenue-view-villa-2/           /villas/avenue-view-villa-2/    301
-/avenue-view-villa-1/           /villas/avenue-view-villa-1/    301
-/ocean-front-villa-7/           /villas/ocean-front-villa-7/    301
-/garden-view-villa-3/           /villas/garden-view-villa-3/    301
-/poolside-studio-9/             /villas/poolside-studio-9/      301
-/poolside-studio-10/            /villas/poolside-studio-10/     301
+/ocean-view-villa-5/                     /villas/ocean-view-villa-5/                 301
+/ocean-view-villa-5                      /villas/ocean-view-villa-5/                 301
+/ocean-front-villa-8/                    /villas/ocean-front-villa-8/                301
+/ocean-front-villa-8                     /villas/ocean-front-villa-8/                301
+/ocean-front-villa-6/                    /villas/ocean-front-villa-6/                301
+/ocean-front-villa-6                     /villas/ocean-front-villa-6/                301
+/ocean-view-villa-4/                     /villas/ocean-view-villa-4/                 301
+/ocean-view-villa-4                      /villas/ocean-view-villa-4/                 301
+/avenue-view-villa-2/                    /villas/avenue-view-villa-2/                301
+/avenue-view-villa-2                     /villas/avenue-view-villa-2/                301
+/avenue-view-villa-1/                    /villas/avenue-view-villa-1/                301
+/avenue-view-villa-1                     /villas/avenue-view-villa-1/                301
+/ocean-front-villa-7/                    /villas/ocean-front-villa-7/                301
+/ocean-front-villa-7                     /villas/ocean-front-villa-7/                301
+/garden-view-villa-3/                    /villas/garden-view-villa-3/                301
+/garden-view-villa-3                     /villas/garden-view-villa-3/                301
+/poolside-studio-9/                      /villas/poolside-studio-9/                  301
+/poolside-studio-9                       /villas/poolside-studio-9/                  301
+/poolside-studio-10/                     /villas/poolside-studio-10/                 301
+/poolside-studio-10                      /villas/poolside-studio-10/                 301
 
 # Reservation policies slug fix (was elementor-580)
-/elementor-580/                 /reservation-policies/          301
+/elementor-580/                          /reservation-policies/                      301
+/elementor-580                           /reservation-policies/                      301
 
 # WordPress admin (block access)
-/wp-admin/*                     /                               301
-/wp-login.php                   /                               301
+/wp-login.php                            /                                           301
 
 # Category archives → pre-filtered villas grid (the filter honors ?category=)
 /category/studios/                       /villas/?category=studio                    301
+/category/studios                        /villas/?category=studio                    301
 /category/one-bedroom-villas/            /villas/?category=one-bedroom               301
+/category/one-bedroom-villas             /villas/?category=one-bedroom               301
 /category/two-bedroom-villas/            /villas/?category=two-bedroom               301
+/category/two-bedroom-villas             /villas/?category=two-bedroom               301
 /category/three-bedroom-penthouse-villa/ /villas/?category=three-bedroom-penthouse   301
-/category/*                              /villas/                                    301
+/category/three-bedroom-penthouse-villa  /villas/?category=three-bedroom-penthouse   301
 /one-bedroom-villas/                     /villas/?category=one-bedroom               301
+/one-bedroom-villas                      /villas/?category=one-bedroom               301
 /studios/                                /villas/?category=studio                    301
+/studios                                 /villas/?category=studio                    301
+
+# Old Astro sitemap index
+/sitemap-index.xml                       /sitemap.xml                                301
+/sitemap-0.xml                           /sitemap.xml                                301
+
+/wp-admin                                /                                           301
+/category                                /villas/                                    301
+
+# Catch-alls (splats) last
+/wp-admin/*                              /                                           301
+/category/*                              /villas/                                    301

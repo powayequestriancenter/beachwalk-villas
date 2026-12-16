@@ -1,80 +1,63 @@
-import { h } from 'preact';
+import Image from "next/image";
+import Link from "next/link";
+import type { VillaData } from "@/lib/villas";
 
-interface Props {
-  name: string;
+interface VillaCardProps {
   id: string;
-  category: string;
+  name: string;
+  category: VillaData["category"];
   viewType: string;
-  imageSrc: string;
-  specs: {
-    bedrooms: number;
-    bathrooms: number;
-    maxGuests: number;
-    sqft: number;
-  };
+  image: string;
+  specs: VillaData["specs"];
   tagline?: string;
   eager?: boolean;
 }
 
-export default function VillaCard({
-  name,
-  id,
-  category,
-  viewType,
-  imageSrc,
-  specs,
-  tagline,
-  eager = false,
-}: Props) {
+export default function VillaCard({ id, name, category, viewType, image, specs, tagline, eager = false }: VillaCardProps) {
   const badgeStyle = viewType === "Ocean Front" ? "badge-ocean" : "badge-coral";
-
-  const chips = [
-    category === 'Studio' ? 'Studio' : `${specs.bedrooms} bed`,
-    `${specs.bathrooms} bath`,
-  ];
+  const chips = [category === "Studio" ? "Studio" : `${specs.bedrooms} bed`, `${specs.bathrooms} bath`];
   if (specs.maxGuests) chips.push(`${specs.maxGuests} guests`);
-  if (specs.sqft) chips.push(`${specs.sqft.toLocaleString()} sq ft`);
+  if (specs.sqft) chips.push(`${specs.sqft.toLocaleString("en-US")} sq ft`);
+  const href = `/villas/${id}/`;
 
   return (
-    <article class="villa-card-reveal card group flex flex-col h-full transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]">
+    <article className="villa-card-reveal card group flex flex-col h-full transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]">
       {/* Large photo */}
-      <a
-        href={`/villas/${id}/`}
-        class="relative block overflow-hidden aspect-[4/3]"
-        aria-label={`View ${name}`}
-      >
-        <img
-          src={imageSrc}
+      <Link href={href} className="relative block overflow-hidden aspect-[4/3]" aria-label={`View ${name}`}>
+        <Image
+          src={image}
           alt={name}
-          class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           loading={eager ? "eager" : "lazy"}
         />
-        <span class={`badge absolute top-4 left-4 ${badgeStyle}`}>
-          {viewType}
-        </span>
-      </a>
+        <span className={`badge absolute top-4 left-4 ${badgeStyle}`}>{viewType}</span>
+      </Link>
 
       {/* Text content */}
-      <div class="p-6 flex flex-col flex-1">
-        <div class="mb-4">
-          <a href={`/villas/${id}/`} class="hover:text-seafoam transition-colors block group-hover:text-seafoam">
-            <h3 class="font-serif text-h3 text-navy">{name}</h3>
-          </a>
-          {tagline && <p class="text-sm text-brand-muted mt-2 leading-relaxed line-clamp-2">{tagline}</p>}
+      <div className="p-6 flex flex-col flex-1">
+        <div className="mb-4">
+          <Link href={href} className="hover:text-seafoam transition-colors block group-hover:text-seafoam">
+            <h3 className="font-serif text-h3 text-navy">{name}</h3>
+          </Link>
+          {tagline && <p className="text-sm text-brand-muted mt-2 leading-relaxed line-clamp-2">{tagline}</p>}
         </div>
 
         {/* Quick facts (chips) */}
-        <div class="flex flex-wrap gap-2 mb-6">
-          {chips.map((label) => (
-            <span key={label} class="chip">{label}</span>
+        <div className="flex flex-wrap gap-2 mb-6">
+          {chips.map((c) => (
+            <span key={c} className="chip">
+              {c}
+            </span>
           ))}
         </div>
 
         {/* Actions */}
-        <div class="mt-auto flex gap-3">
-          <a href={`/villas/${id}/`} class="btn btn-primary flex-1 !py-2.5 text-sm flex items-center justify-center">
+        <div className="mt-auto flex gap-3">
+          <Link href={href} className="btn btn-primary flex-1 !py-2.5 text-sm justify-center">
             View details
-          </a>
+          </Link>
         </div>
       </div>
     </article>

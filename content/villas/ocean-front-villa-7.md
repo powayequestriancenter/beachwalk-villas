@@ -4,14 +4,14 @@ unitNumber: 7
 category: One Bedroom
 viewType: Ocean Front
 status: available
-image: ../../src/assets/images/sdbg/villa-7/01.jpg
+image: /images/sdbg/villa-7/01.jpg
 galleryImages:
-  - ../../src/assets/images/sdbg/villa-7/01.jpg
-  - ../../src/assets/images/sdbg/villa-7/02.jpg
-  - ../../src/assets/images/sdbg/villa-7/03.jpg
-  - ../../src/assets/images/sdbg/villa-7/04.jpg
-  - ../../src/assets/images/sdbg/villa-7/05.jpg
-  - ../../src/assets/images/sdbg/villa-7/06.jpg
+  - /images/sdbg/villa-7/01.jpg
+  - /images/sdbg/villa-7/02.jpg
+  - /images/sdbg/villa-7/03.jpg
+  - /images/sdbg/villa-7/04.jpg
+  - /images/sdbg/villa-7/05.jpg
+  - /images/sdbg/villa-7/06.jpg
 specs:
   bedrooms: 1
   bathrooms: 1
