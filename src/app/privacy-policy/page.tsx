@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
       eyebrow="Your information"
       headline="Privacy Policy"
       subheadline={`Last updated ${site.privacyPolicyUpdated}`}
-      bgImage="/images/beachwalk-featured-images.jpg"
+      bgImage="/images/sdbg/villa-7/06.jpg"
       size="medium"
     />
 

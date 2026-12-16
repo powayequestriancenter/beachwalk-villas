@@ -11,7 +11,7 @@ import { getVillas } from "@/lib/villas";
 // Photos live in public/images (resized variants are generated at build time).
 const imgHeroBg = "/images/1-.jpg-and-use-for-home-page-too-under-villas-feel-right-.-1-1568x1045-1.jpg";
 const imgInterior = "/images/DSC09431-1024x683.jpg";
-const imgBalcony = "/images/DSC09464-300x200.jpg";
+const imgBalcony = "/images/sdbg/villa-5/06.jpg";
 const imgStateBeach = "/images/Beachwalk-Villas-Beachside.jpg";
 const imgVillage = "/images/carlsbad-sign-pic.jpg";
 const imgFlower = "/images/activities-img-04.jpg";
@@ -114,10 +114,10 @@ export default function HomePage() {
             <Image
               src={imgBalcony}
               alt="Oceanfront balcony view"
-              width={300}
-              height={200}
+              width={1568}
+              height={1045}
               sizes="(min-width: 1024px) 300px, 50vw"
-              className="rounded-card w-full aspect-[3/4] object-cover shadow-[var(--shadow-soft)] mt-8"
+              className="rounded-card w-full aspect-[3/4] object-cover object-[72%_50%] shadow-[var(--shadow-soft)] mt-8"
               loading="lazy"
             />
           </div>

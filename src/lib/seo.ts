@@ -4,7 +4,7 @@ import { site } from "./site";
 export const SITE_URL = "https://beachwalkvillas.net";
 export const DEFAULT_DESCRIPTION =
   "Beachwalk Villas — oceanfront vacation rentals in Carlsbad, CA, steps from the shore and near Downtown Carlsbad.";
-export const DEFAULT_OG_IMAGE = "/images/beachwalk-featured-images.jpg";
+export const DEFAULT_OG_IMAGE = "/images/sdbg/villa-7/06.jpg";
 
 interface PageSeo {
   /** Page title without the brand suffix ("Amenities"); omit for the default site title. */

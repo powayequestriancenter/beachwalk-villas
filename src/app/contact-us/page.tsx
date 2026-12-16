@@ -20,7 +20,7 @@ export default function ContactPage() {
       eyebrow="We're here to help"
       headline="Contact Us"
       subheadline="Reach out to check availability, ask a question, or book your beachfront escape."
-      bgImage="/images/beachwalk-featured-images.jpg"
+      bgImage="/images/sdbg/villa-7/06.jpg"
       size="medium"
     />
 

@@ -114,7 +114,7 @@ public/images/  public/_redirects
 **Phase 1 — Shell (½ day)** ✅ done
 - `Nav` (client: mobile menu, active link, scroll style), `Footer`, `Hero` (+ `HeroParallax` client), `ConsentBanner` (client), `RevealObserver` (client; also re-scans on navigation and DOM changes), `not-found`, CF beacon via `next/script`. Internal links use `next/link`.
 - Browser-tested: banner shows on first visit, no GTM/Clarity before Accept, both load after Accept and on return visits, Reject and GPC load nothing, Cookie Settings reopens expanded with focus, Escape closes, mobile menu opens/closes, reveal and parallax work.
-- Matches existing live-site quirks (not fixed, owner to decide): desktop menu wraps "Other Properties"/"Book Now" onto two lines at 1280–1440px; the horseback-trail photo `beachwalk-featured-images.jpg` is the hero on Contact, Privacy and Booking Policies and the share image for every page.
+- Matches existing live-site quirks (not fixed, owner to decide): desktop menu wraps "Other Properties"/"Book Now" onto two lines at 1280–1440px; the horseback-trail photo `beachwalk-featured-images.jpg` was the hero on Contact, Privacy and Booking Policies and the share image for every page (menu fixed and photo replaced with Villa #7's ocean balcony, `sdbg/villa-7/06.jpg`, in Phase 6).
 
 5. `app/layout.tsx`, `Nav`, `Footer`, `Hero`, `RevealObserver`, `ConsentBanner`, `not-found`.
 
@@ -124,7 +124,7 @@ public/images/  public/_redirects
 - `src/lib/seo.ts` `pageMetadata()` replaces astro-seo: same titles, descriptions, canonicals, OG/Twitter tags; OG image is now an absolute URL. Site-wide `LodgingBusiness` JSON-LD in the layout.
 - Privacy policy text corrected: fonts are self-hosted now, so the "loads its typefaces from Google Fonts" statement and "Fonts" under Google were removed. **Bump `privacyPolicyUpdated` in `site.ts` at launch.**
 - Verified against a build of `main`: identical visible text (except the policy edit), links, titles, descriptions, canonicals, JSON-LD types and page heights at 1280px; no broken images; contact form and map behave the same.
-- Noted for Phase 4: the home page "Oceanfront balcony view" photo (`DSC09464-300x200.jpg`) is a 300px-wide bathroom photo stretched to fill its frame.
+- Noted for Phase 4: the home page "Oceanfront balcony view" photo (`DSC09464-300x200.jpg`) was a 300px-wide bathroom photo stretched to fill its frame (replaced in Phase 6 with Villa #5's ocean balcony, `sdbg/villa-5/06.jpg`).
 
 6. Port the 8 static pages + HTML sitemap page.
 7. Metadata per page; JSON-LD component.

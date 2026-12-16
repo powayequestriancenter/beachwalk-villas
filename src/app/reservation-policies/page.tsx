@@ -17,7 +17,7 @@ export default function ReservationPoliciesPage() {
       eyebrow="Before you book"
       headline="Reservation Policies"
       subheadline="Everything you need to know before booking your stay."
-      bgImage="/images/beachwalk-featured-images.jpg"
+      bgImage="/images/sdbg/villa-7/06.jpg"
       size="medium"
     />
 

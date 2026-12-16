@@ -35,7 +35,7 @@ export default function Hero({
   ctaSecondaryLabel,
   ctaSecondaryHref,
   bgVideo,
-  bgImage = "/images/beachwalk-featured-images.jpg",
+  bgImage = "/images/sdbg/villa-7/06.jpg",
   align = "center",
   size = "full",
 }: HeroProps) {
